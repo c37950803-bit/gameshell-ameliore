@@ -1,0 +1,51 @@
+name: Rapport de bug
+description: Signaler un comportement inattendu dans le jeu.
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Merci de décrire le problème avec le plus de détails possible.
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: Ce qui se passe, et ce qui devrait se passer.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Étapes pour reproduire
+      placeholder: |
+        1. Ouvrir index.html
+        2. Créer le profil « Alice Martin »
+        3. Taper « ... »
+        4. Voir l'erreur
+    validations:
+      required: true
+  - type: input
+    id: mission
+    attributes:
+      label: Mission ou écran concerné
+      placeholder: "Ex. : Mission 12, écran de connexion, arborescence…"
+  - type: input
+    id: navigateur
+    attributes:
+      label: Navigateur et version
+      placeholder: "Ex. : Chrome 131 sous Windows 11"
+    validations:
+      required: true
+  - type: textarea
+    id: captures
+    attributes:
+      label: Capture d'écran ou journal de la console
+      description: Glissez une image ici, ou copiez les messages d'erreur de la console.
+  - type: checkboxes
+    id: verifications
+    attributes:
+      label: Vérifications
+      options:
+        - label: J'ai relu ce rapport et vérifié qu'il ne s'agit pas d'un doublon.
+          required: true

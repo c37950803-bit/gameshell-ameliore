@@ -1,0 +1,28 @@
+name: Suggestion
+description: Proposer une amélioration pédagogique ou technique.
+title: "[Suggestion] "
+labels: ["amélioration"]
+body:
+  - type: textarea
+    id: besoin
+    attributes:
+      label: Besoin
+      description: Quel problème pédagogique ou technique cette idée résout-elle ?
+    validations:
+      required: true
+  - type: textarea
+    id: proposition
+    attributes:
+      label: Proposition
+      description: Décrivez le comportement souhaité.
+    validations:
+      required: true
+  - type: input
+    id: public
+    attributes:
+      label: Public visé
+      placeholder: "Ex. : élèves débutants, professeur, lycée…"
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives envisagées

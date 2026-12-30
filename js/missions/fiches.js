@@ -1,0 +1,54 @@
+/* Pédagogie des missions d'origine : [leçon, exemple, indice1, indice2, indice3, bilan].
+ * Indices progressifs : idée, outil, quasi-solution. */
+(function () {
+  'use strict';
+  window.FICHES = window.FICHES || {};
+  const F = {
+    'basic/01_cd_tower': ['cd change de dossier ; ls montre ce qu’il contient.', 'cd Foret', 'Regardez autour de vous avec ls.', 'Descendez d’étage en étage avec cd.', 'cd Chateau/Donjon/Premier_etage/Deuxieme_etage/Haut_du_donjon', 'un chemin enchaîne les dossiers avec /.'],
+    'basic/02_cd.._cellar': ['.. désigne le dossier parent ; cd - revient au précédent.', 'cd ../..', 'Remontez avant de redescendre.', 'Utilisez .. plusieurs fois dans un même chemin.', 'cd puis cd Chateau/Cave', '.. remonte, - revient en arrière.'],
+    'basic/03_cd_HOME_throne': ['cd sans argument ramène au dossier personnel.', 'cd', 'Deux commandes seulement : le retour, puis le trajet.', 'Un seul cd peut traverser plusieurs dossiers.', 'cd puis cd Chateau/Batiment_principal/Salle_du_trone', 'cd seul = retour à la maison (~).'],
+    'basic/04_mkdir_chest': ['mkdir crée un dossier.', 'mkdir Potager', 'La hutte d’abord, le coffre ensuite.', 'Créez Coffre à l’intérieur de Hutte.', 'mkdir ~/Foret/Hutte puis mkdir ~/Foret/Hutte/Coffre', 'mkdir construit, un niveau à la fois.'],
+    'basic/05_rm_spiders_cellar': ['rm supprime définitivement : pas de corbeille.', 'rm fichier', 'Listez la cave avant de supprimer.', 'rm accepte plusieurs noms.', 'Tab complète les noms : rm ara puis Tab', 'on vérifie avec ls avant rm.'],
+    'basic/06_mv_coins_garden': ['mv SOURCE DESTINATION déplace.', 'mv lettre.txt ~/Foret', 'Les pièces sont dans Jardin.', 'La destination est votre coffre.', 'mv piece_1 piece_2 piece_3 ~/Foret/Hutte/Coffre (avec les vrais noms)', 'le dernier argument de mv est la destination.'],
+    'basic/07_mv_hidden_coins_garden': ['Un nom commençant par un point est caché ; ls -a le montre.', 'ls -a', 'Certaines pièces sont invisibles.', 'Utilisez ls -a dans le jardin.', 'mv .NOM ~/Foret/Hutte/Coffre (Tab après le point)', 'ls -a révèle les fichiers cachés.'],
+    'basic/08_rm_wildcard_spiders_cellar': ['* remplace n’importe quelle suite de caractères.', 'ls *.txt', 'Qu’ont les noms d’araignées en commun ?', 'Vérifiez le motif avec ls avant rm.', 'rm *araignee*', 'testez un joker avec ls avant rm.'],
+    'basic/09_rm_wildcard_hidden_spiders_cellar': ['* ignore les fichiers cachés : écrivez le point.', 'ls .*', 'Les araignées commencent par un point.', 'Le motif doit commencer par un point.', 'rm .*araignee*', '.* vise les fichiers cachés.'],
+    'basic/10_cp_standard_great_hall': ['cp SOURCE DESTINATION copie sans toucher l’original.', 'cp a.txt ~/Foret', 'Copiez, ne déplacez pas.', 'Il y a quatre étendards : un joker ou Tab.', 'cp etendard* ~/Foret/Hutte/Coffre', 'cp garde l’original.'],
+    'basic/11_cp_wildcards_tapestries_great_hall': ['Un joker sélectionne une famille de fichiers.', 'cp *.jpg photos', 'Repérez le mot commun.', 'Une seule commande suffit.', 'cp *tapisserie* ~/Foret/Hutte/Coffre', 'cp et * copient en lot.'],
+    'basic/12_cp_ls_mtime_paintings_tower': ['ls -l affiche les dates ; ls -t trie par date.', 'ls -lt', 'Cherchez la date la plus ancienne.', 'Avec ls -lt, le plus ancien est en bas.', 'ls -lt puis cp NOM ~/Foret/Hutte/Coffre', 'ls -lt classe par date.'],
+    'misc/01_cal_nostradamus': ['cal affiche un calendrier.', 'cal 7 2030', 'Affichez le bon mois.', 'cal MOIS ANNEE', 'cal avec le mois et l’année de la consigne, puis lisez la colonne.', 'cal donne le jour d’une date.'],
+    'intermediate/01_alias_la': ['alias crée un raccourci.', "alias ll='ls -l'", 'Le raccourci s’appelle la.', 'Mettez la commande entre apostrophes.', "alias la='ls -A'", 'un alias évite de retaper.'],
+    'misc/02_nano_journal': ['nano édite un fichier : Ctrl+O enregistre, Ctrl+X quitte.', 'nano note.txt', 'Le fichier va dans le coffre.', 'Écrivez, enregistrez, quittez.', 'nano ~/Foret/Hutte/Coffre/journal.txt', 'créer et enregistrer un texte.'],
+    'intermediate/02_alias_journal': ['Un alias avec chemin absolu marche depuis partout.', "alias notes='nano ~/notes.txt'", 'Le chemin commence par ~.', 'Commande nano + chemin complet.', "alias journal='nano ~/Foret/Hutte/Coffre/journal.txt'", 'les chemins absolus sont fiables.'],
+    'intermediate/03_tab_spider_lair': ['La touche Tab complète les noms longs.', 'cd Fo puis Tab', 'La tanière est cachée dans la cave.', 'Tapez un point puis Tab.', 'cd .T puis Tab ; ls ; rm reine puis Tab', 'Tab fait gagner du temps.'],
+    'intermediate/05_background': ['& lance une commande en arrière-plan.', 'flarigo &', 'Il faut trois fusées en même temps.', 'N’attendez pas la fin de la première.', 'flarigo & trois fois de suite', '& rend la main immédiatement.'],
+    'intermediate/06_control-C': ['Ctrl+C interrompt la commande en cours.', 'Ctrl+C', 'Essayez l’incantation et observez.', 'N’attendez pas la fin : interrompez.', 'Notez les lettres, puis Ctrl+C avant l’explosion.', 'Ctrl+C arrête un programme.'],
+    'finding_files_maze/01_ls_cd': ['On explore un labyrinthe avec ls et cd.', 'ls Jardin', 'Visitez une branche à la fois.', 'cd .. pour revenir.', 'Une fois trouvée : mv NOM ~/Foret/Hutte/Coffre', 'explorer méthodiquement.'],
+    'finding_files_maze/02_tree': ['tree affiche toute l’arborescence.', 'tree Jardin', 'Inutile de tout visiter.', 'Lancez tree sur le labyrinthe.', 'tree Jardin/Labyrinthe puis mv CHEMIN ~/Foret/Hutte/Coffre', 'tree donne une vue d’ensemble.'],
+    'finding_files_maze/03_find_1': ['find DOSSIER -name MOTIF cherche partout.', "find . -name '*.txt'", 'Il y a deux pièces d’or.', 'La casse du nom peut varier.', "find ~/Jardin -iname '*or*'", 'find cherche par nom.'],
+    'pipe_intro_book_of_potions/01_head': ['head affiche le début d’un fichier.', 'head -n 3 liste.txt', 'La recette est au début d’une page.', 'Choisissez le nombre de lignes avec -n.', 'head -n N page_XX', 'head lit le début.'],
+    'pipe_intro_book_of_potions/02_tail': ['tail affiche la fin.', 'tail -n 3 liste.txt', 'La recette est à la fin.', 'Ajustez -n.', 'tail -n N page_XX', 'tail lit la fin.'],
+    'pipe_intro_book_of_potions/03_cat': ['cat colle plusieurs fichiers.', 'cat a b', 'La recette est à cheval sur deux pages.', 'Donnez les deux pages à cat.', 'cat page_XX page_YY', 'cat concatène.'],
+    'pipe_intro_book_of_potions/04_pipe': ['| envoie la sortie d’une commande à la suivante.', 'cat a b | tail -n 2', 'Deux pages, puis un découpage.', 'cat ... | tail ...', 'cat page_XX page_YY | tail -n N', 'le tube combine les outils.'],
+    'pipe_intro_book_of_potions/05_pipe_head_tail': ['head puis tail isolent le milieu.', 'head -n 8 f | tail -n 3', 'La recette est au milieu.', 'Gardez le début, puis la fin de ce début.', 'head -n A page_XX | tail -n B', 'découper un intervalle de lignes.'],
+    'processes/01_ps_kill': ['ps liste les processus ; kill PID en arrête un.', 'ps', 'Trouvez le sortilège dans la liste.', 'Relevez son numéro (PID).', 'ps puis kill PID', 'un processus s’identifie par son PID.'],
+    'processes/02_ps_kill_signal': ['kill -9 ne peut pas être ignoré.', 'kill -9 1234', 'Essayez d’abord le signal normal.', 'Vérifiez avec ps.', 'kill -9 PID', 'TERM d’abord, KILL en dernier recours.'],
+    'processes/03_pstree_kill': ['pstree montre qui a lancé qui.', 'pstree', 'Distinguez lutin et fée.', 'Arrêtez le parent, pas les enfants un à un.', 'pstree, kill les sorts du lutin, puis rm les charbons', 'lire un arbre de processus.'],
+    'stdin_stdout_stderr/01_stdin_additions': ['Un programme lit vos réponses : l’entrée standard.', 'gsh check', 'Lancez gsh check.', 'Calculez chaque somme.', 'Tapez le nombre puis Entrée.', 'stdin = ce que le programme lit.'],
+    'stdin_stdout_stderr/02_stdin_redirection_multiplications': ['< fournit un fichier comme entrée.', 'gsh check < reponses.txt', 'Trop rapide pour taper.', 'Un livre caché contient les réponses (ls -a).', 'gsh check < LIVRE', '< remplace le clavier.'],
+    'stdin_stdout_stderr/03_stdout_redirection_inventory': ['> écrit la sortie dans un fichier.', 'ls > liste.txt', 'Seuls les grimoires sont demandés.', 'Un joker filtre la liste.', 'Depuis la bibliothèque : ls grimoire* > CHEMIN/inventaire.txt', '> enregistre un résultat.'],
+    'stdin_stdout_stderr/04_stderr_dev-null_grimoires': ['2> redirige les erreurs ; /dev/null les jette.', 'cat absent 2> /dev/null', 'Ignorez la casse et les messages d’erreur.', 'grep -il', 'grep -il gsh grimoire* 2> /dev/null', 'séparer résultats et erreurs.'],
+    'stdin_stdout_stderr/05_stdout_stderr_redirection_merlin': ['stdout et stderr sont deux flux distincts.', './merlin 2> erreurs.txt', 'Observez chaque flux séparément.', 'Jetez l’un des deux.', './merlin 2> /dev/null', 'filtrer un flux.'],
+    'permissions/01_chmod_x_dir_king_quarter': ['x sur un dossier autorise à y entrer.', 'chmod u+x dossier', 'ls -l montre le droit manquant.', 'Ajoutez x.', 'chmod u+x Chambre_du_roi puis cd Chambre_du_roi', 'x = traverser.'],
+    'permissions/02_chmod_r_file_king_quarter': ['r autorise la lecture.', 'chmod u+r fichier', 'Le papier est caché.', 'ls -al puis chmod u+r', 'chmod u+r FICHIER puis cat FICHIER', 'r = lire.'],
+    'permissions/03_chmod_rw_file_dir_throne_room': ['w autorise la modification.', 'chmod u+rw fichier', 'Le coffre-fort et la couronne sont protégés.', 'Ouvrez le dossier puis le fichier.', 'chmod u+rwx Coffre_fort ; chmod u+rw couronne ; mv vers ~/Foret/Hutte/Coffre', 'combiner les droits.'],
+    'finding_files_maze/04_find_2': ['find -type f ne liste que les fichiers.', 'find . -type f', 'Le nom ne contient pas « rubis ».', 'Listez les fichiers puis lisez-les.', 'find ~/Jardin -type f puis cat', 'filtrer par type.'],
+    'finding_files_maze/05_find_xargs_grep': ['xargs transforme une liste en arguments.', 'find . -type f | xargs grep -l mot', 'Cherchez dans le contenu.', 'find puis xargs grep.', 'find ~/Jardin -type f | xargs grep -il diamant', 'chercher dans des centaines de fichiers.'],
+    'pipes_merchant_stall/01_pipe_1': ['grep filtre les lignes ; -v inverse.', "grep -v 'x' f", 'Filtrez le nom demandé.', 'Excluez les lignes PAYÉ.', 'grep NOM FICHIER | grep -v PAYÉ', 'enchaîner des filtres.'],
+    'pipes_merchant_stall/02_pipe_2': ['wc -l compte les lignes.', 'ls | wc -l', 'Une seule ligne de commande.', 'Filtrez puis comptez.', 'grep -v PAYÉ FICHIER | wc -l (ou grep -vc)', 'filtrer puis compter.'],
+    'misc/03_tr_caesar_shift': ['tr remplace des caractères.', "echo abc | tr 'a-z' 'b-za'", 'Essayez plusieurs décalages.', 'Testez avec echo et tr.', "cat MESSAGE | tr 'A-Za-z' 'D-ZA-Cd-za-c' (changez le décalage)", 'tr sait déchiffrer un César.'],
+  };
+  for (const [id, [lecon, exemple, a, b, c, bilan]] of Object.entries(F)) {
+    FICHES[id] = { lecon, exemple, indices: [a, b, c], bilan };
+  }
+})();

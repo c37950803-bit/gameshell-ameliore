@@ -1,0 +1,21 @@
+{
+  "name": "gameshell-web-fr",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Jeu sérieux en français pour apprendre le shell Unix dans le navigateur (HTML, CSS et JavaScript natifs).",
+  "license": "GPL-3.0-only",
+  "author": "punch2 (https://github.com/c37950803-bit)",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/c37950803-bit/gameshell-ameliore.git"
+  },
+  "scripts": {
+    "test": "node test.js && node playthrough.js",
+    "test:unitaire": "node test.js",
+    "test:parcours": "node playthrough.js",
+    "test:navigateur": "node parcours_fr.js"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
